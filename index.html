@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter Garage</title>
+<meta name="description" content="Jupiter Garage LLC is a small workshop on Jupiter that builds apps and other contraptions.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Big Shoulders Stencil Display"; font-weight: 700; font-display: swap; src: url(fonts/big-shoulders-stencil-display-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Big Shoulders Stencil Display"; font-weight: 800; font-display: swap; src: url(fonts/big-shoulders-stencil-display-latin-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
+  :root {
+    --paper: #17396a;      /* cyanotype blue */
+    --paper-deep: #112d55;
+    --grid: rgba(222, 234, 247, 0.07);
+    --grid-major: rgba(222, 234, 247, 0.13);
+    --chalk: #e6eef7;
+    --chalk-soft: #a9bfdb;
+    --brass: #e3ad4a;
+    --measure: 1.5rem;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper-deep); }
+  body {
+    margin: 0;
+    color: var(--chalk);
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    min-height: 100vh;
+  }
+  a { color: var(--chalk); text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:hover { color: var(--brass); }
+  .nowrap { white-space: nowrap; }
+  a:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; border-radius: 2px; }
+
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 48px);
+  }
+  .frame {
+    border: 2px solid var(--chalk-soft);
+    outline: 1px solid rgba(169, 191, 219, 0.35);
+    outline-offset: 8px;
+    position: relative;
+  }
+
+  /* Hero: the drawing */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: clamp(16px, 4vw, 56px);
+    padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 64px) clamp(20px, 4vw, 40px);
+  }
+  h1 {
+    font-family: "Big Shoulders Stencil Display", Impact, sans-serif;
+    font-weight: 800;
+    font-size: clamp(4rem, 12vw, 8.5rem);
+    line-height: 0.82;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.35em;
+    color: var(--chalk);
+  }
+  h1 span { display: block; }
+  .lede {
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    line-height: 1.5;
+    max-width: 26ch;
+    margin: 0;
+    color: var(--chalk);
+  }
+  .drawing { width: 100%; height: auto; display: block; }
+  .drawing .line { fill: none; stroke: var(--chalk); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .drawing .thin { fill: none; stroke: var(--chalk-soft); stroke-width: 1.2; }
+  .drawing .dash { fill: none; stroke: var(--chalk-soft); stroke-width: 1.2; stroke-dasharray: 5 6; }
+  .drawing .band { fill: none; stroke: var(--chalk); stroke-width: 1.6; opacity: 0.85; }
+  .drawing .ring { fill: none; stroke: var(--brass); stroke-width: 3; }
+  .drawing .note { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 16px; fill: var(--chalk-soft); font-style: italic; }
+  .drawing .moon { fill: var(--paper); stroke: var(--brass); stroke-width: 2; }
+  .drawing .planet { fill: var(--paper); stroke: var(--chalk); stroke-width: 2.4; }
+  .drawing .spot { fill: none; stroke: var(--brass); stroke-width: 2.4; }
+  .drawing .light { fill: var(--brass); }
+
+  /* Body sections */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-top: 2px solid var(--chalk-soft);
+  }
+  .panel { padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 64px); }
+  .panel + .panel { border-left: 2px solid var(--chalk-soft); }
+  h2 {
+    font-family: "Big Shoulders Stencil Display", Impact, sans-serif;
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 1;
+    margin: 0 0 0.7em;
+    color: var(--brass);
+  }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  .project { margin: 0 0 1.6em; }
+  .project h3 { font-size: 1.3rem; margin: 0 0 0.2em; }
+  .project p { color: var(--chalk-soft); margin: 0 0 0.4em; }
+  .status { display: inline-block; font-size: 0.95rem; color: var(--paper-deep); background: var(--chalk); padding: 0.05em 0.55em; border-radius: 3px; margin-bottom: 0.5em; }
+  .status.drafting { background: transparent; color: var(--chalk-soft); border: 1.5px dashed var(--chalk-soft); }
+
+  .bench { border-top: 2px solid var(--chalk-soft); padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px); }
+  .bench ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 48px; font-size: 1.3rem; font-weight: 700; }
+  .bench li { display: flex; align-items: center; gap: 12px; }
+  .bench .status { margin: 0; font-weight: 400; }
+  /* Title block, as on any engineering drawing: who made this sheet */
+  .title-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid var(--chalk-soft);
+    font-size: 0.95rem;
+  }
+  .title-block > div { padding: 12px clamp(14px, 3vw, 24px); }
+  .title-block > div + div { border-left: 2px solid var(--chalk-soft); }
+  .title-block dt { color: var(--chalk-soft); font-size: 0.8rem; }
+  .title-block dd { margin: 0; }
+  .title-block dl { margin: 0; }
+  .legal { color: var(--chalk-soft); font-size: 0.85rem; padding: 18px 4px 0; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .drawing { max-width: 440px; margin: 0 auto; }
+    .body { grid-template-columns: 1fr; }
+    .panel + .panel { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+    .title-block { grid-template-columns: 1fr; }
+    .title-block > div + div { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <main class="frame">
+    <header class="hero">
+      <div>
+        <h1><span>Jupiter</span><span>Garage</span></h1>
+        <p class="lede">A small workshop on Jupiter that builds apps and other contraptions.</p>
+      </div>
+      <!-- A small garage parked on top of Jupiter. -->
+      <svg class="drawing" viewBox="80 20 440 400" role="img" aria-label="Line drawing of a small garage sitting on top of the planet Jupiter">
+        <!-- moon's orbit, behind the planet -->
+        <ellipse class="dash" cx="300" cy="272" rx="205" ry="58" transform="rotate(-12 300 272)" />
+        <!-- Jupiter -->
+        <circle class="planet" cx="300" cy="262" r="138" />
+        <path class="band" d="M209.3 158 Q300 163 390.7 158" />
+        <path class="band" d="M184.8 186 Q300 193 415.2 186" />
+        <path class="band" d="M167.9 222 Q300 230 432.1 222" />
+        <path class="band" d="M162.0 262 Q300 271 438.0 262" />
+        <path class="band" d="M167.3 300 Q300 308 432.7 300" />
+        <path class="band" d="M184.8 338 Q300 345 415.2 338" />
+        <path class="band" d="M211.6 368 Q300 373 388.4 368" />
+        <ellipse class="spot" cx="350" cy="318" rx="30" ry="14" />
+        <ellipse class="thin" cx="350" cy="318" rx="17" ry="7" />
+        <!-- the garage, sitting on top -->
+        <g transform="translate(300 124) scale(1.45) translate(-300 -124)">
+        <path class="line" d="M281 126 V102 L300 88 L319 102 V126" />
+        <rect class="line" x="289" y="109" width="22" height="16" />
+        <path class="thin" d="M289 114 H311 M289 119 H311" />
+        <path class="line" d="M314 99 V78" />
+        <circle class="light" cx="314" cy="75" r="3" />
+        </g>
+        <!-- the moon, in front -->
+        <circle class="moon" cx="476" cy="224" r="11" />
+        <path class="thin" d="M140 70 v10 M135 75 h10 M470 50 v10 M465 55 h10 M200 130 v8 M196 134 h8 M430 120 v8 M426 124 h8 M120 360 v8 M116 364 h8" />
+      </svg>
+    </header>
+
+    <section class="bench" aria-labelledby="bench">
+      <h2 id="bench">On the workbench</h2>
+      <ul>
+        <li><a href="https://www.familystorybookstudio.com">Family Storybook Studio</a> <span class="status">Open</span></li>
+        <li>The next contraption <span class="status drafting">On paper</span></li>
+      </ul>
+    </section>
+
+    <footer class="title-block">
+      <div>
+        <dl><dt>Company</dt><dd>Jupiter Garage LLC</dd></dl>
+      </div>
+      <div>
+        <dl><dt>Contact</dt><dd><a href="mailto:hello@jupiter-garage.com">hello@jupiter-garage.com</a></dd></dl>
+      </div>
+    </footer>
+  </main>
+  <p class="legal">© 2026 Jupiter Garage LLC</p>
+</div>
+</body>
+</html>
