@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support &middot; Jupiter Garage</title>
+<meta name="description" content="How to get help with Jupiter Garage apps, including Family Storybook Studio.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Big Shoulders Stencil Display"; font-weight: 700; font-display: swap; src: url(fonts/big-shoulders-stencil-display-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Big Shoulders Stencil Display"; font-weight: 800; font-display: swap; src: url(fonts/big-shoulders-stencil-display-latin-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
+  :root {
+    --paper: #17396a;      /* cyanotype blue */
+    --paper-deep: #112d55;
+    --grid: rgba(222, 234, 247, 0.07);
+    --grid-major: rgba(222, 234, 247, 0.13);
+    --chalk: #e6eef7;
+    --chalk-soft: #a9bfdb;
+    --brass: #e3ad4a;
+    --measure: 1.5rem;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper-deep); }
+  body {
+    margin: 0;
+    color: var(--chalk);
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    min-height: 100vh;
+  }
+  a { color: var(--chalk); text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:hover { color: var(--brass); }
+  .nowrap { white-space: nowrap; }
+  a:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; border-radius: 2px; }
+
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 48px);
+  }
+  .frame {
+    border: 2px solid var(--chalk-soft);
+    outline: 1px solid rgba(169, 191, 219, 0.35);
+    outline-offset: 8px;
+    position: relative;
+  }
+
+  /* Hero: the drawing */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: clamp(16px, 4vw, 56px);
+    padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 64px) clamp(20px, 4vw, 40px);
+  }
+  h1 {
+    font-family: "Big Shoulders Stencil Display", Impact, sans-serif;
+    font-weight: 800;
+    font-size: clamp(4rem, 12vw, 8.5rem);
+    line-height: 0.82;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.35em;
+    color: var(--chalk);
+  }
+  h1 span { display: block; }
+  .lede {
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    line-height: 1.5;
+    max-width: 26ch;
+    margin: 0;
+    color: var(--chalk);
+  }
+  .drawing { width: 100%; height: auto; display: block; }
+  .drawing .line { fill: none; stroke: var(--chalk); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .drawing .thin { fill: none; stroke: var(--chalk-soft); stroke-width: 1.2; }
+  .drawing .dash { fill: none; stroke: var(--chalk-soft); stroke-width: 1.2; stroke-dasharray: 5 6; }
+  .drawing .band { fill: none; stroke: var(--chalk); stroke-width: 1.6; opacity: 0.85; }
+  .drawing .ring { fill: none; stroke: var(--brass); stroke-width: 3; }
+  .drawing .note { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 16px; fill: var(--chalk-soft); font-style: italic; }
+  .drawing .moon { fill: var(--paper); stroke: var(--brass); stroke-width: 2; }
+  .drawing .planet { fill: var(--paper); stroke: var(--chalk); stroke-width: 2.4; }
+  .drawing .spot { fill: none; stroke: var(--brass); stroke-width: 2.4; }
+  .drawing .light { fill: var(--brass); }
+
+  /* Body sections */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-top: 2px solid var(--chalk-soft);
+  }
+  .panel { padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 64px); }
+  .panel + .panel { border-left: 2px solid var(--chalk-soft); }
+  h2 {
+    font-family: "Big Shoulders Stencil Display", Impact, sans-serif;
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 1;
+    margin: 0 0 0.7em;
+    color: var(--brass);
+  }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  .project { margin: 0 0 1.6em; }
+  .project h3 { font-size: 1.3rem; margin: 0 0 0.2em; }
+  .project p { color: var(--chalk-soft); margin: 0 0 0.4em; }
+  .status { display: inline-block; font-size: 0.95rem; color: var(--paper-deep); background: var(--chalk); padding: 0.05em 0.55em; border-radius: 3px; margin-bottom: 0.5em; }
+  .status.drafting { background: transparent; color: var(--chalk-soft); border: 1.5px dashed var(--chalk-soft); }
+
+  .bench { border-top: 2px solid var(--chalk-soft); padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px); }
+  .bench ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 48px; font-size: 1.3rem; font-weight: 700; }
+  .bench li { display: flex; align-items: center; gap: 12px; }
+  .bench .status { margin: 0; font-weight: 400; }
+  /* Title block, as on any engineering drawing: who made this sheet */
+  .title-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid var(--chalk-soft);
+    font-size: 0.95rem;
+  }
+  .title-block > div { padding: 12px clamp(14px, 3vw, 24px); }
+  .title-block > div + div { border-left: 2px solid var(--chalk-soft); }
+  .title-block dt { color: var(--chalk-soft); font-size: 0.8rem; }
+  .title-block dd { margin: 0; }
+  .title-block dl { margin: 0; }
+  .legal { color: var(--chalk-soft); font-size: 0.85rem; padding: 18px 4px 0; }
+
+  .product { border-top: 2px solid var(--chalk-soft); padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 64px); }
+  .product h3 { font-size: 1.6rem; margin: 0 0 0.3em; }
+  .product ul { margin: 0 0 1.2em; padding-left: 1.2em; max-width: 62ch; }
+  .product li { margin: 0 0 0.35em; }
+  .where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 2px solid var(--chalk-soft); margin-top: 0.4em; }
+  .where > div { padding: 12px 16px; }
+  .where > div + div { border-left: 2px solid var(--chalk-soft); }
+  .where dt { color: var(--chalk-soft); font-size: 0.85rem; }
+  .where dd { margin: 0; }
+  .title-block.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footlinks { display: flex; gap: 20px; flex-wrap: wrap; }
+  @media (max-width: 760px) {
+    .where { grid-template-columns: 1fr; }
+    .where > div + div { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+    .title-block.four { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; }
+    .drawing { max-width: 440px; margin: 0 auto; }
+    .body { grid-template-columns: 1fr; }
+    .panel + .panel { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+    .title-block { grid-template-columns: 1fr; }
+    .title-block > div + div { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+  }
+  .doc { padding: clamp(28px, 6vw, 64px) clamp(20px, 5vw, 64px); }
+  .doc h1 { font-size: clamp(3rem, 9vw, 5.5rem); }
+  .doc h2 { margin-top: 1.4em; }
+  .doc ul { max-width: 62ch; padding-left: 1.2em; }
+  .back { display: inline-block; margin-bottom: 1.5em; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <main class="frame">
+    <article class="doc">
+      <a class="back" href="./">&larr; Jupiter Garage</a>
+      <h1>Support</h1>
+      <p>Need a hand with one of our apps? Email <a href="mailto:hello@jupiter-garage.com">hello@jupiter-garage.com</a> and tell us which app you're using, on which device, and what happened. We usually reply within two business days.</p>
+      <h2>Family Storybook Studio</h2>
+      <p>For help with your books, account, plan or a printed order, write to <a href="mailto:hello@familystorybookstudio.com">hello@familystorybookstudio.com</a>, or start at <a href="https://www.familystorybookstudio.com">familystorybookstudio.com</a>.</p>
+      <ul>
+        <li><strong>Plans bought in the app</strong> are billed by Google Play or the App Store. Cancel or change them in your Google Play or Apple account's subscription settings.</li>
+        <li><strong>Plans bought on the website</strong> are managed under Settings on familystorybookstudio.com.</li>
+        <li><strong>Deleting your account:</strong> see <a href="https://www.familystorybookstudio.com/delete-account">how to delete your account and data</a>.</li>
+        <li><strong>Privacy:</strong> read the <a href="https://www.familystorybookstudio.com/privacy">Family Storybook Studio privacy policy</a>.</li>
+      </ul>
+
+    </article>
+    <footer class="title-block four">
+      <div><dl><dt>Company</dt><dd>Jupiter Garage LLC</dd></dl></div>
+      <div><dl><dt>Mailing address</dt><dd>3350 S 2940 E, Unit 91026<br>Salt Lake City, UT 84109</dd></dl></div>
+      <div><dl><dt>Email</dt><dd><a href="mailto:hello@jupiter-garage.com">hello@jupiter-garage.com</a></dd></dl></div>
+      <div><dl><dt>Phone</dt><dd><a href="tel:+18018650212">(801) 865-0212</a></dd></dl></div>
+    </footer>
+  </main>
+  <p class="legal footlinks"><span>&copy; 2026 Jupiter Garage LLC</span><a href="support.html">Support</a><a href="privacy.html">Privacy</a></p>
+</div>
+</body>
+</html>

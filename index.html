@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jupiter Garage</title>
-<meta name="description" content="Jupiter Garage LLC is a small workshop on Jupiter that builds apps and other contraptions.">
+<meta name="description" content="Jupiter Garage LLC is a Salt Lake City software company that makes consumer apps, starting with Family Storybook Studio, which turns family photos into storybooks.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   @font-face { font-family: "Big Shoulders Stencil Display"; font-weight: 700; font-display: swap; src: url(fonts/big-shoulders-stencil-display-latin-700-normal.woff2) format("woff2"); }
@@ -134,7 +134,21 @@
   .title-block dl { margin: 0; }
   .legal { color: var(--chalk-soft); font-size: 0.85rem; padding: 18px 4px 0; }
 
+  .product { border-top: 2px solid var(--chalk-soft); padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 64px); }
+  .product h3 { font-size: 1.6rem; margin: 0 0 0.3em; }
+  .product ul { margin: 0 0 1.2em; padding-left: 1.2em; max-width: 62ch; }
+  .product li { margin: 0 0 0.35em; }
+  .where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 2px solid var(--chalk-soft); margin-top: 0.4em; }
+  .where > div { padding: 12px 16px; }
+  .where > div + div { border-left: 2px solid var(--chalk-soft); }
+  .where dt { color: var(--chalk-soft); font-size: 0.85rem; }
+  .where dd { margin: 0; }
+  .title-block.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footlinks { display: flex; gap: 20px; flex-wrap: wrap; }
   @media (max-width: 760px) {
+    .where { grid-template-columns: 1fr; }
+    .where > div + div { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+    .title-block.four { grid-template-columns: 1fr; }
     .hero { grid-template-columns: 1fr; }
     .drawing { max-width: 440px; margin: 0 auto; }
     .body { grid-template-columns: 1fr; }
@@ -151,6 +165,7 @@
       <div>
         <h1><span>Jupiter</span><span>Garage</span></h1>
         <p class="lede">A small workshop on Jupiter that builds apps and other contraptions.</p>
+        <p class="lede" style="margin-top:1em;color:var(--chalk-soft);font-size:1.1rem">Jupiter Garage LLC is a software company in Salt Lake City, Utah. We design, build and publish consumer apps for the web, Android and iPhone.</p>
       </div>
       <!-- A small garage parked on top of Jupiter. -->
       <svg class="drawing" viewBox="80 20 440 400" role="img" aria-label="Line drawing of a small garage sitting on top of the planet Jupiter">
@@ -181,6 +196,36 @@
       </svg>
     </header>
 
+    <section class="body" aria-label="About the company">
+      <div class="panel">
+        <h2>What we do</h2>
+        <p>We make small, well-made apps for everyday life. Each one starts as a problem in our own house and goes on the workbench until it's good enough to hand to someone else.</p>
+        <p>We build and run everything ourselves: the apps, the servers they talk to, customer support, billing and printing. Our apps are sold directly on the web and through Google Play and the App Store.</p>
+      </div>
+      <div class="panel">
+        <h2>How we work</h2>
+        <p>Jupiter Garage was founded in 2026 by Michael Conti and is owned and run by him.</p>
+        <p>We keep things simple: plain prices, no ads in our apps, and help by email at <a href="mailto:hello@jupiter-garage.com">hello@jupiter-garage.com</a>.</p>
+      </div>
+    </section>
+
+    <section class="product" aria-labelledby="fss">
+      <h2>Our apps</h2>
+      <h3 id="fss"><a href="https://www.familystorybookstudio.com">Family Storybook Studio</a></h3>
+      <p>Family Storybook Studio turns a family's own photos into storybooks their children ask to read again. Parents pick photos, add a line for each page, and read the book aloud in their own voice.</p>
+      <ul>
+        <li>Photo storybooks made from the photos on your phone or in Google Photos</li>
+        <li>Read-aloud recordings by parents, grandparents and friends, with the words lighting up as they're read</li>
+        <li>Optional storybook illustrations of each page, and illustrated stories starring your family</li>
+        <li>Printed hardcover and softcover books, shipped to your door</li>
+      </ul>
+      <dl class="where">
+        <div><dt>Web</dt><dd><a href="https://www.familystorybookstudio.com">familystorybookstudio.com</a> &middot; available now</dd></div>
+        <div><dt>Android</dt><dd>Google Play &middot; launching soon</dd></div>
+        <div><dt>iPhone and iPad</dt><dd>App Store &middot; in development</dd></div>
+      </dl>
+    </section>
+
     <section class="bench" aria-labelledby="bench">
       <h2 id="bench">On the workbench</h2>
       <ul>
@@ -189,16 +234,14 @@
       </ul>
     </section>
 
-    <footer class="title-block">
-      <div>
-        <dl><dt>Company</dt><dd>Jupiter Garage LLC</dd></dl>
-      </div>
-      <div>
-        <dl><dt>Contact</dt><dd><a href="mailto:hello@jupiter-garage.com">hello@jupiter-garage.com</a></dd></dl>
-      </div>
+    <footer class="title-block four">
+      <div><dl><dt>Company</dt><dd>Jupiter Garage LLC<br>A Utah limited liability company</dd></dl></div>
+      <div><dl><dt>Mailing address</dt><dd>3350 S 2940 E, Unit 91026<br>Salt Lake City, UT 84109<br>United States</dd></dl></div>
+      <div><dl><dt>Email</dt><dd><a href="mailto:hello@jupiter-garage.com">hello@jupiter-garage.com</a></dd></dl></div>
+      <div><dl><dt>Phone</dt><dd><a href="tel:+18018650212">(801) 865-0212</a></dd></dl></div>
     </footer>
   </main>
-  <p class="legal">© 2026 Jupiter Garage LLC</p>
+  <p class="legal footlinks"><span>© 2026 Jupiter Garage LLC</span><a href="support.html">Support</a><a href="privacy.html">Privacy</a></p>
 </div>
 </body>
 </html>
