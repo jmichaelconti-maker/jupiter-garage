@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to keep your phone screen on while cooking with ChatGPT, Gemini or Claude</title>
+<meta name="description" content="AI recipe chats let your phone go dark mid-recipe. How to keep the screen on in any app, on Android and iPhone, with or without Screen Hold, our free one-tap button.">
+<link rel="canonical" href="https://jupiter-garage.com/screen-hold">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to keep your phone screen on while cooking with ChatGPT, Gemini or Claude">
+<meta property="og:description" content="AI recipe chats let your phone go dark mid-recipe. How to keep the screen on in any app, on Android and iPhone, with or without Screen Hold, our free one-tap button.">
+<meta property="og:url" content="https://jupiter-garage.com/screen-hold">
+<meta property="og:image" content="https://jupiter-garage.com/images/screen-hold-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Big Shoulders Stencil Display"; font-weight: 700; font-display: swap; src: url(fonts/big-shoulders-stencil-display-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Big Shoulders Stencil Display"; font-weight: 800; font-display: swap; src: url(fonts/big-shoulders-stencil-display-latin-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
+  :root {
+    --paper: #17396a;      /* cyanotype blue */
+    --paper-deep: #112d55;
+    --grid: rgba(222, 234, 247, 0.07);
+    --grid-major: rgba(222, 234, 247, 0.13);
+    --chalk: #e6eef7;
+    --chalk-soft: #a9bfdb;
+    --brass: #e3ad4a;
+    --measure: 1.5rem;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper-deep); }
+  body {
+    margin: 0;
+    color: var(--chalk);
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    min-height: 100vh;
+  }
+  a { color: var(--chalk); text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:hover { color: var(--brass); }
+  .nowrap { white-space: nowrap; }
+  a:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; border-radius: 2px; }
+
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 48px);
+  }
+  .frame {
+    border: 2px solid var(--chalk-soft);
+    outline: 1px solid rgba(169, 191, 219, 0.35);
+    outline-offset: 8px;
+    position: relative;
+  }
+
+  /* Hero: the drawing */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: clamp(16px, 4vw, 56px);
+    padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 64px) clamp(20px, 4vw, 40px);
+  }
+  h1 {
+    font-family: "Big Shoulders Stencil Display", Impact, sans-serif;
+    font-weight: 800;
+    font-size: clamp(4rem, 12vw, 8.5rem);
+    line-height: 0.82;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.35em;
+    color: var(--chalk);
+  }
+  h1 span { display: block; }
+  .lede {
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    line-height: 1.5;
+    max-width: 26ch;
+    margin: 0;
+    color: var(--chalk);
+  }
+  .drawing { width: 100%; height: auto; display: block; }
+  .drawing .line { fill: none; stroke: var(--chalk); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .drawing .thin { fill: none; stroke: var(--chalk-soft); stroke-width: 1.2; }
+  .drawing .dash { fill: none; stroke: var(--chalk-soft); stroke-width: 1.2; stroke-dasharray: 5 6; }
+  .drawing .band { fill: none; stroke: var(--chalk); stroke-width: 1.6; opacity: 0.85; }
+  .drawing .ring { fill: none; stroke: var(--brass); stroke-width: 3; }
+  .drawing .note { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 16px; fill: var(--chalk-soft); font-style: italic; }
+  .drawing .moon { fill: var(--paper); stroke: var(--brass); stroke-width: 2; }
+  .drawing .planet { fill: var(--paper); stroke: var(--chalk); stroke-width: 2.4; }
+  .drawing .spot { fill: none; stroke: var(--brass); stroke-width: 2.4; }
+  .drawing .light { fill: var(--brass); }
+
+  /* Body sections */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-top: 2px solid var(--chalk-soft);
+  }
+  .panel { padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 64px); }
+  .panel + .panel { border-left: 2px solid var(--chalk-soft); }
+  h2 {
+    font-family: "Big Shoulders Stencil Display", Impact, sans-serif;
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 1;
+    margin: 0 0 0.7em;
+    color: var(--brass);
+  }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  .project { margin: 0 0 1.6em; }
+  .project h3 { font-size: 1.3rem; margin: 0 0 0.2em; }
+  .project p { color: var(--chalk-soft); margin: 0 0 0.4em; }
+  .status { display: inline-block; font-size: 0.95rem; color: var(--paper-deep); background: var(--chalk); padding: 0.05em 0.55em; border-radius: 3px; margin-bottom: 0.5em; }
+  .status.drafting { background: transparent; color: var(--chalk-soft); border: 1.5px dashed var(--chalk-soft); }
+
+  .bench { border-top: 2px solid var(--chalk-soft); padding: clamp(24px, 4vw, 40px) clamp(20px, 5vw, 64px); }
+  .bench ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 48px; font-size: 1.3rem; font-weight: 700; }
+  .bench li { display: flex; align-items: center; gap: 12px; }
+  .bench .status { margin: 0; font-weight: 400; }
+  /* Title block, as on any engineering drawing: who made this sheet */
+  .title-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid var(--chalk-soft);
+    font-size: 0.95rem;
+  }
+  .title-block > div { padding: 12px clamp(14px, 3vw, 24px); }
+  .title-block > div + div { border-left: 2px solid var(--chalk-soft); }
+  .title-block dt { color: var(--chalk-soft); font-size: 0.8rem; }
+  .title-block dd { margin: 0; }
+  .title-block dl { margin: 0; }
+  .legal { color: var(--chalk-soft); font-size: 0.85rem; padding: 18px 4px 0; }
+
+  .product { border-top: 2px solid var(--chalk-soft); padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 64px); }
+  .product h3 { font-size: 1.6rem; margin: 0 0 0.3em; }
+  .product ul { margin: 0 0 1.2em; padding-left: 1.2em; max-width: 62ch; }
+  .product li { margin: 0 0 0.35em; }
+  .where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 2px solid var(--chalk-soft); margin-top: 0.4em; }
+  .where > div { padding: 12px 16px; }
+  .where > div + div { border-left: 2px solid var(--chalk-soft); }
+  .where dt { color: var(--chalk-soft); font-size: 0.85rem; }
+  .where dd { margin: 0; }
+  .title-block.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footlinks { display: flex; gap: 20px; flex-wrap: wrap; }
+  @media (max-width: 760px) {
+    .where { grid-template-columns: 1fr; }
+    .where > div + div { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+    .title-block.four { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; }
+    .drawing { max-width: 440px; margin: 0 auto; }
+    .body { grid-template-columns: 1fr; }
+    .panel + .panel { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+    .title-block { grid-template-columns: 1fr; }
+    .title-block > div + div { border-left: 0; border-top: 2px solid var(--chalk-soft); }
+  }
+  .doc { padding: clamp(28px, 6vw, 64px) clamp(20px, 5vw, 64px); }
+  .doc h1 { font-size: clamp(3rem, 9vw, 5.5rem); }
+  .doc h2 { margin-top: 1.4em; }
+  .doc ul { max-width: 62ch; padding-left: 1.2em; }
+  .back { display: inline-block; margin-bottom: 1.5em; }
+  .doc h1.question { font-family: inherit; font-weight: 700; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; letter-spacing: 0; margin-bottom: 0.6em; max-width: 22ch; }
+  .doc h3 { font-size: 1.25rem; margin: 1.6em 0 0.3em; }
+  .doc ol { max-width: 62ch; padding-left: 1.3em; }
+  .doc li { margin-bottom: 0.4em; }
+  .app-card { display: flex; gap: 22px; align-items: center; border: 2px solid var(--chalk-soft); padding: 20px; margin: 1.6em 0; max-width: 62ch; }
+  .app-card img { width: 88px; height: 88px; border-radius: 20px; flex: none; }
+  .app-card p { margin: 0; }
+  .app-card .get { color: var(--brass); font-weight: 700; }
+</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Screen Hold",
+  "operatingSystem": "Android 8.0 or later",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://jupiter-garage.com/screen-hold",
+  "description": "One button that keeps your phone screen on over any app, then restores your usual screen timeout.",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Jupiter Garage LLC",
+   "url": "https://jupiter-garage.com/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Does Screen Hold work with ChatGPT, Gemini and Claude?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. It lengthens your phone’s own screen timeout, so it works over whatever app is open: an AI chat, a browser, a PDF or sheet music."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Will it drain my battery?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A lit screen uses more battery than a dark one. Screen Hold switches itself off after about two hours and puts your usual timeout back, so a forgotten tap doesn’t run all night."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is it free?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. The on/off button is free, with no ads and no account."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is there an iPhone version?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Apple lets an app keep the screen awake only while that app is the one on screen, so no iPhone app can hold it on over ChatGPT, Gemini or Claude. Use the Auto-Lock setting described above."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<div class="sheet">
+  <main class="frame">
+    <article class="doc">
+      <a class="back" href="./">&larr; Jupiter Garage</a>
+      <h1 class="question">How to keep your screen on while cooking with ChatGPT, Gemini or Claude</h1>
+      <p>Recipe websites often have a "cook mode" switch. Recipes in an AI chat don't, so your phone follows its normal screen timeout and goes dark while your hands are covered in flour.</p>
+      <p><strong>The short answer:</strong> on Android, tap Screen Hold before you start and your screen stays on over any app. On iPhone, set Auto-Lock to Never while you cook, then change it back.</p>
+
+      <div class="app-card">
+        <img src="images/screen-hold.svg" width="88" height="88" alt="Screen Hold icon: a phone with a wide-awake face">
+        <div>
+          <p><strong>Screen Hold for Android</strong></p>
+          <p>One button. Free, with no ads and no account.</p>
+          <p class="get" id="get">Launching soon on Google Play</p>
+        </div>
+      </div>
+
+      <h2>On Android, with Screen Hold</h2>
+      <ol>
+        <li>Put the Screen Hold button on your home screen, in your swipe-down menu, or both.</li>
+        <li>Tap it, then open your recipe in ChatGPT, Gemini, Claude or any other app.</li>
+        <li>Tap it again when dinner's ready. Your usual timeout comes back. If you forget, it switches itself off after about two hours.</li>
+      </ol>
+
+      <h2>On Android, without an app</h2>
+      <h3>Lengthen the screen timeout</h3>
+      <p>Open Settings, then Display, then Screen timeout. Many phones, including Google's Pixel, go up to 30 minutes. Samsung Galaxy phones <a href="https://www.samsung.com/ca/support/mobile-devices/adjust-screen-timeout-on-your-samsung-galaxy">stop at 10</a>. You'll need to remember to change it back.</p>
+      <h3>Keep it on while you're looking</h3>
+      <p>Some phones watch for your face with the front camera. Look for "Keep screen on while viewing" on Samsung or "Screen attention" on Pixel. It helps when you're reading, but not when you're at the stove with your back to the phone.</p>
+      <h3>Keep it on while charging</h3>
+      <p>Android's hidden Developer options include "Stay awake", which keeps the screen on whenever the phone is plugged in. It applies every time you charge, including overnight.</p>
+
+      <h2>On iPhone</h2>
+      <ol>
+        <li>Open Settings, then Display &amp; Brightness, then Auto-Lock.</li>
+        <li>Choose Never. If you can't, turn off Low Power Mode first.</li>
+        <li>Set it back to your usual time when you've finished cooking.</li>
+      </ol>
+
+      <h2>Questions</h2>
+      <h3>Does Screen Hold work with ChatGPT, Gemini and Claude?</h3>
+      <p>Yes. It lengthens your phone’s own screen timeout, so it works over whatever app is open: an AI chat, a browser, a PDF or sheet music.</p>
+      <h3>Will it drain my battery?</h3>
+      <p>A lit screen uses more battery than a dark one. Screen Hold switches itself off after about two hours and puts your usual timeout back, so a forgotten tap doesn’t run all night.</p>
+      <h3>Is it free?</h3>
+      <p>Yes. The on/off button is free, with no ads and no account.</p>
+      <h3>Is there an iPhone version?</h3>
+      <p>No. Apple lets an app keep the screen awake only while that app is the one on screen, so no iPhone app can hold it on over ChatGPT, Gemini or Claude. Use the Auto-Lock setting described above.</p>
+      <p>Something else? See <a href="support.html">support</a> or the <a href="screen-hold-privacy.html">privacy policy</a>.</p>
+      <p><small>ChatGPT, Gemini, Claude, Android, Samsung Galaxy and iPhone are trademarks of their owners, who aren't connected with Screen Hold.</small></p>
+    </article>
+    <footer class="title-block four">
+      <div><dl><dt>Company</dt><dd>Jupiter Garage LLC</dd></dl></div>
+      <div><dl><dt>Mailing address</dt><dd>3350 S 2940 E, Unit 91026<br>Salt Lake City, UT 84109</dd></dl></div>
+      <div><dl><dt>Email</dt><dd><a href="mailto:hello@jupiter-garage.com">hello@jupiter-garage.com</a></dd></dl></div>
+      <div><dl><dt>Phone</dt><dd><a href="tel:+18018650212">(801) 865-0212</a></dd></dl></div>
+    </footer>
+  </main>
+  <p class="legal footlinks"><span>&copy; 2026 Jupiter Garage LLC</span><a href="support.html">Support</a><a href="privacy.html">Privacy</a></p>
+</div>
+</body>
+</html>
