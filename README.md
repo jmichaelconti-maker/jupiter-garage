@@ -1,6 +1,6 @@
 # jupiter-garage.com
 
-The website of Jupiter Garage LLC: static pages (`index.html`, `support.html`, `privacy.html`), a favicon and self-hosted fonts (OFL, licenses in `fonts/`). No build step.
+The website of Jupiter Garage LLC: static pages (`index.html`, `support.html`, `privacy.html`, `screen-hold-privacy.html`), a favicon and self-hosted fonts (OFL, licenses in `fonts/`). No build step.
 
 Hosted on Cloudflare Pages from the `main` branch.
 
@@ -8,3 +8,4 @@ Hosted on Cloudflare Pages from the `main` branch.
 
 - **2026-12-19** — Hosted on Cloudflare Pages (project `jupiter-garage`, builds `main`, no build step); the Cloudflare GitHub app has access to this repository only. Custom domains `jupiter-garage.com` and `www.jupiter-garage.com` now point to `jupiter-garage.pages.dev`; they replaced the registrar's parking records. Email routing is unchanged. Undo: remove the custom domains in the Pages project.
 - **2026-12-24** — Expanded the site after Apple Developer enrollment XM2A3DB7V9 was returned for a website with "minimal content": added what we do, the Family Storybook Studio product section, company details (Utah LLC, business mailbox, business phone, email), and Support and Privacy pages. Undo: revert this commit.
+- **2027-01-01** — Added Screen Hold: product section and workbench entry, support section, and its own privacy policy page (the URL used in the Google Play listing). When the app is live, change "launching soon" to a Google Play link. Undo: revert this commit.
