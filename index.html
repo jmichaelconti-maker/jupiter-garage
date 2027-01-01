@@ -136,6 +136,9 @@
 
   .product { border-top: 2px solid var(--chalk-soft); padding: clamp(24px, 4vw, 44px) clamp(20px, 5vw, 64px); }
   .product h3 { font-size: 1.6rem; margin: 0 0 0.3em; }
+  .app-head { display: flex; align-items: center; gap: 18px; margin: 0 0 0.9em; }
+  .app-head img { width: 80px; height: 80px; border-radius: 18px; flex: none; }
+  .app-head h3 { margin: 0; }
   .product ul { margin: 0 0 1.2em; padding-left: 1.2em; max-width: 62ch; }
   .product li { margin: 0 0 0.35em; }
   .where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 2px solid var(--chalk-soft); margin-top: 0.4em; }
@@ -211,7 +214,10 @@
 
     <section class="product" aria-labelledby="fss">
       <h2>Our apps</h2>
-      <h3 id="fss"><a href="https://www.familystorybookstudio.com">Family Storybook Studio</a></h3>
+      <div class="app-head">
+        <img src="images/family-storybook-studio.png" width="80" height="80" alt="">
+        <h3 id="fss"><a href="https://www.familystorybookstudio.com">Family Storybook Studio</a></h3>
+      </div>
       <p>Family Storybook Studio turns a family's own photos into storybooks their children ask to read again. Parents pick photos, add a line for each page, and read the book aloud in their own voice.</p>
       <ul>
         <li>Photo storybooks made from the photos on your phone or in Google Photos</li>
@@ -227,7 +233,10 @@
     </section>
 
     <section class="product" aria-labelledby="hold">
-      <h3 id="hold">Screen Hold</h3>
+      <div class="app-head">
+        <img src="images/screen-hold.svg" width="80" height="80" alt="">
+        <h3 id="hold">Screen Hold</h3>
+      </div>
       <p>Your hands are covered in flour and your phone just went dark. Screen Hold is one button that keeps your screen on while you cook, read music or follow a repair guide. Tap it again and your phone goes back to normal.</p>
       <ul>
         <li>Put the button on your home screen, in your swipe-down menu, or both</li>
@@ -245,8 +254,6 @@
     <section class="bench" aria-labelledby="bench">
       <h2 id="bench">On the workbench</h2>
       <ul>
-        <li><a href="https://www.familystorybookstudio.com">Family Storybook Studio</a> <span class="status">Open</span></li>
-        <li><a href="#hold">Screen Hold</a> <span class="status">Launching soon</span></li>
         <li>The next contraption <span class="status drafting">On paper</span></li>
       </ul>
     </section>
