@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Shared from Screen Hold</title>
+<meta property="og:title" content="Open hands-free">
+<meta property="og:description" content="Big type, tap-to-start timers, and your screen stays on.">
+<meta property="og:image" content="https://jupiter-garage.com/images/screen-hold-banner.png">
+<link rel="icon" href="images/screen-hold.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1c1c1c; font: 1.45rem/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 20px 20px 48px; }
+  #state { font-size: 1rem; color: #555; margin: 0 0 14px; }
+  #text div { min-height: .7em; overflow-wrap: break-word; }
+  #text .h { font-weight: 700; font-size: 1.15em; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #8a6100; outline-offset: 2px; }
+  .t { border: 0; background: none; padding: 0; color: #7a5600; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  #timers { position: sticky; top: 0; background: #fff; display: flex; gap: 8px; overflow-x: auto; padding: 8px 20px; max-width: 44rem; margin: 0 auto; }
+  #timers:empty { display: none; }
+  #timers button { flex: none; min-width: 6.5rem; max-width: 10rem; text-align: left; border: 0; border-radius: 16px; background: #fff1c9; color: #2b2100; padding: 8px 14px; line-height: 1.25; }
+  #timers b { display: block; font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+  #timers span { display: block; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #timers .done { background: #ff9b85; }
+  .big { display: block; width: 100%; min-height: 56px; border-radius: 18px; border: 2px solid #ffc93c; background: #fff; color: #222; font-size: 1.1rem; margin: 12px 0 0; padding: 12px; text-align: center; text-decoration: none; }
+  .main { background: #ffc93c; font-weight: 700; }
+  textarea { width: 100%; height: 40vh; font: inherit; font-size: 1.1rem; border: 2px solid #c9ced1; border-radius: 14px; padding: 12px; }
+  aside { border-top: 1px solid #ddd; margin-top: 32px; padding-top: 18px; font-size: 1.1rem; }
+  aside div { display: flex; gap: 14px; align-items: center; }
+  aside img { width: 60px; height: 60px; border-radius: 14px; flex: none; }
+  aside p { margin: 0; }
+  small { color: #555; font-size: .9rem; display: block; margin-top: 16px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="timers" aria-live="polite"></div>
+<main>
+  <p id="state"></p>
+  <div id="text"></div>
+  <form id="paste" hidden>
+    <label for="box"><b>Paste a recipe, workout or instructions</b></label>
+    <textarea id="box"></textarea>
+    <button class="big main">Open in big type</button>
+  </form>
+  <button class="big" id="send" hidden>Send this to a friend</button>
+  <aside>
+    <div><img src="images/screen-hold.svg" alt=""><p><b>Screen Hold for Android</b><br>Scroll and run timers by voice, and keep your screen on over any app.</p></div>
+    <a class="big main" href="screen-hold?from=friend">See Screen Hold</a>
+    <small>What's shown here came inside the link, from whoever sent it to you. It isn't stored on our website, and we didn't write or check it.</small>
+  </aside>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, HEAD = '\u0001';
+  var UNIT = '(?:hours?|hrs?|minutes?|mins?|seconds?|secs?)\\b';
+  var TIME = new RegExp('\\d+(?:\\.\\d+)?(?:\\s*(?:-|\u2013|\u2014|to)\\s*\\d+(?:\\.\\d+)?)?[\\s-]*' + UNIT + '(?:\\s*(?:and\\s*)?\\d+\\s*' + UNIT + ')?', 'gi');
+
+  function seconds(s) {
+    var n = 0, m, r = /(\d+(?:\.\d+)?)[\s-]*(h|m|s)/gi;
+    s = s.replace(/(\d)\s*(?:-|\u2013|\u2014|to)\s*\d+(?:\.\d+)?/gi, '$1');
+    while ((m = r.exec(s))) n += m[1] * { h: 3600, m: 60, s: 1 }[m[2].toLowerCase()];
+    return Math.min(Math.round(n), 86400);
+  }
+  function label(line, at) {
+    var from = Math.max(line.lastIndexOf('. ', at), line.lastIndexOf(':', at), line.lastIndexOf(';', at)) + 1;
+    var w = line.slice(from, at).replace(/^\s*\d+[.)]\s*/, '').replace(/[^\p{L}\p{N}' ]/gu, '').trim().split(/\s+/).slice(0, 4).join(' ')
+      .replace(/\s+(for|about|until|the|a|in|on|and|over|another|at|to)$/i, '');
+    return w ? w[0].toUpperCase() + w.slice(1) : 'Timer';
+  }
+  function tidy(s) {
+    return s.replace(/\r/g, '').split('\n').map(function (l) {
+      l = l.trim();
+      if (/^[-*_=]{3,}$/.test(l)) return null;
+      var h = /^#{1,6}\s/.test(l) || /^\*\*[^*]+\*\*:?$/.test(l);
+      return l.replace(/^#{1,6}\s+/, '').replace(/^[*+-]\s+/, '\u2022 ').replace(/\*\*|__|`/g, '').replace(/(^|[^\w*])\*(?=\S)|(\S)\*(?![\w*])/g, '$1$2') + (h ? HEAD : '');
+    }).filter(function (l) { return l !== null; }).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  // Everything is added as plain text, never as HTML, because anyone can make one of these links.
+  function show(s) {
+    var box = $('text');
+    box.textContent = '';
+    s.split('\n').forEach(function (line) {
+      var d = document.createElement('div'), head = line.indexOf(HEAD) >= 0, at = 0, m;
+      line = line.split(HEAD).join('');
+      if (head) { d.className = 'h'; d.setAttribute('role', 'heading'); d.setAttribute('aria-level', '2'); }
+      TIME.lastIndex = 0;
+      while ((m = TIME.exec(line))) {
+        var n = seconds(m[0]);
+        if (!n) continue;
+        d.append(line.slice(at, m.index));
+        var b = document.createElement('button');
+        b.className = 't'; b.textContent = m[0]; b.title = 'Start a timer';
+        b.onclick = start.bind(null, n, label(line, m.index));
+        d.append(b);
+        at = m.index + m[0].length;
+      }
+      d.append(line.slice(at));
+      box.append(d);
+    });
+    $('paste').hidden = true; $('send').hidden = false;
+    hold();
+  }
+
+  // ---- Link <-> text ----
+  function bytes(stream) { return new Response(stream).arrayBuffer(); }
+  async function unpack(s) {
+    var raw = Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
+    return new TextDecoder().decode(await bytes(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))));
+  }
+  async function pack(s) {
+    var b = new Uint8Array(await bytes(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw')))), t = '';
+    b.forEach(function (x) { t += String.fromCharCode(x); });
+    return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  // ---- Screen on ----
+  var lock = null;
+  async function hold() {
+    if ($('send').hidden) return;
+    try {
+      lock = await navigator.wakeLock.request('screen');
+      $('state').textContent = 'Your screen stays on while this page is open. Tap any underlined time to start a timer.';
+    } catch (e) { $('state').textContent = 'Tap the page once to keep your screen on. Tap any underlined time to start a timer.'; }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') hold(); });
+  document.addEventListener('click', function () { if (!lock || lock.released) hold(); });
+
+  // ---- Timers ----
+  var timers = [], sound = null, lastBeep = 0;
+  function start(n, name) {
+    try { sound = sound || new (window.AudioContext || window.webkitAudioContext)(); sound.resume(); } catch (e) {}
+    var b = document.createElement('button'), t = { end: Date.now() + n * 1000, el: b, name: name };
+    b.append(document.createElement('b'), document.createElement('span'));
+    b.onclick = function () {
+      if (t.end > Date.now() && !confirm('Cancel the timer "' + name + '"?')) return;
+      timers.splice(timers.indexOf(t), 1); b.remove();
+    };
+    timers.push(t); $('timers').append(b); tick();
+  }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var ring = false;
+    timers.forEach(function (t) {
+      var s = Math.max(0, Math.ceil((t.end - Date.now()) / 1000)), h = Math.floor(s / 3600);
+      t.el.firstChild.textContent = s ? (h ? h + ':' + two(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + two(s % 60) : 'Done';
+      t.el.lastChild.textContent = s ? t.name : t.name + ': tap to stop';
+      t.el.className = s ? '' : 'done';
+      ring = ring || !s;
+    });
+    if (ring && sound && Date.now() - lastBeep > 2500) {
+      lastBeep = Date.now();
+      [0, .25, .5].forEach(function (d) {
+        var o = sound.createOscillator(), g = sound.createGain(), at = sound.currentTime + d;
+        o.frequency.value = 880; g.gain.setValueAtTime(.4, at); g.gain.exponentialRampToValueAtTime(.001, at + .2);
+        o.connect(g).connect(sound.destination); o.start(at); o.stop(at + .2);
+      });
+    }
+  }
+  setInterval(tick, 300);
+
+  // ---- Start ----
+  $('send').onclick = async function () {
+    var first = ($('text').querySelector('.h') || $('text').firstChild).textContent.slice(0, 80);
+    var d = { text: first + '. Opens in big type, and your screen stays on: ' + location.href };
+    try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(location.href); this.textContent = 'Link copied'; } } catch (e) {}
+  };
+  $('paste').onsubmit = async function (e) {
+    e.preventDefault();
+    var s = tidy($('box').value);
+    if (!s) return;
+    try { history.pushState(null, '', '#' + await pack(s)); } catch (x) {}
+    show(s);
+  };
+  async function open() {
+    var h = location.hash.slice(1);
+    if (h) try { show(await unpack(h)); return; } catch (e) {
+      $('state').textContent = window.DecompressionStream ? 'This link was cut short. Ask for it again, or paste the words below.' : 'This browser is too old to open the link. Ask for the words, and paste them below.';
+    }
+    $('paste').hidden = false; $('send').hidden = true; $('text').textContent = '';
+  }
+  window.addEventListener('hashchange', open); window.addEventListener('popstate', open);
+  open();
+})();
+</script>
+</body>
+</html>
