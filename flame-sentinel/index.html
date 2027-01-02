@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flame Sentinel</title>
+<meta name="description" content="Everyone's asleep. Almost everyone.">
+<meta property="og:title" content="Everyone's asleep. Almost everyone.">
+<meta property="og:description" content="Something is taking shape in a Salt Lake City garage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://flamesentinel.com/">
+<meta property="og:image" content="https://flamesentinel.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13202d">
+<link rel="canonical" href="https://flamesentinel.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}
+html{background:#13202d}
+body{margin:0;background:#13202d;color:#e9e4da;font:400 18px/1.45 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:#e9e4da}a:hover{color:#ffb27a}
+:focus-visible{outline:3px solid #ffb27a;outline-offset:3px}
+.page{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+header,main{position:relative}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:clamp(22px,3vw,40px) clamp(22px,5vw,72px)}
+.name{font-size:19px;font-weight:600}
+.clock{font-size:17px;color:#b9c3c9}
+main{flex-grow:1;padding:clamp(18px,4vw,56px) clamp(22px,5vw,72px) 360px;display:flex;flex-direction:column;gap:clamp(22px,2.6vw,34px)}
+h1{margin:0;font-weight:500;font-size:clamp(44px,6.2vw,92px);line-height:1;letter-spacing:-.03em;max-width:22ch;text-wrap:balance}
+h1 span{color:#93a5b0}
+h1:focus{outline:none}
+form,.after{display:flex;flex-direction:column;gap:12px;max-width:480px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+input[type=email]{flex:1 1 220px;min-width:0;height:52px;padding:0 16px;font:inherit;font-size:17px;color:#13202d;background:#e9e4da;border:0;border-radius:4px}
+input::placeholder{color:#5c6770;opacity:1}
+button{height:52px;padding:0 24px;font:inherit;font-size:17px;font-weight:600;color:#13202d;background:#ffa35f;border:0;border-radius:4px;cursor:pointer}
+button:disabled{opacity:.7;cursor:default}
+.small{margin:0;font-size:15px;color:#b9c3c9}
+.error{margin:0;color:#ffc79c}
+.trap{position:absolute;left:-9999px}
+.after p{margin:0}
+.after button{height:48px;padding:0 20px;font-weight:400;color:#e9e4da;background:#13202d;border:1.5px solid #93a5b0}
+.after button[aria-pressed=true]{color:#13202d;background:#e9e4da}
+[hidden]{display:none!important}
+footer{position:absolute;left:0;right:0;bottom:0;padding:22px clamp(22px,5vw,72px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:15px;color:#a9b4bb}
+.ember{transition:opacity 1.4s ease}
+.out .ember{opacity:0}
+.flames{transform-box:fill-box;transform-origin:50% 100%;animation:burn 1.9s ease-in-out infinite}
+.f2{animation-duration:1.5s;animation-delay:-.6s}
+.arc{animation:arc 2.6s ease-in-out infinite}
+.spark{animation:fall 1.7s ease-in infinite}.s2{animation-delay:.55s}.s3{animation-delay:1.1s}
+@keyframes burn{0%,100%{transform:scale(1,1)}35%{transform:scale(.97,1.09)}65%{transform:scale(1.03,.93)}}
+@keyframes arc{0%,100%{opacity:1}45%{opacity:.35}60%{opacity:.9}}
+@keyframes fall{0%{transform:translateY(-10px);opacity:1}100%{transform:translateY(46px);opacity:.1}}
+@media (prefers-reduced-motion:reduce){.ember{transition:none}.flames,.arc,.spark{animation:none}}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A power line throws sparks and the dry brush below it burns beside a dark house. A small camera on the house is pointed at the fire." class="scene">
+<rect width="1440" height="900" fill="#13202d"/>
+<path d="M0 452 C260 430 520 462 780 444 S1240 430 1440 450 V900 H0Z" fill="#1a2b39"/>
+<path d="M0 522 C300 506 560 534 820 516 S1260 506 1440 520 V900 H0Z" fill="#263a47"/>
+<path d="M0 582 C320 570 640 594 900 578 S1280 570 1440 580 V900 H0Z" fill="#3b4b53"/>
+<path d="M0 628 C360 620 700 638 960 626 S1300 620 1440 626 V900 H0Z" fill="#66615f"/>
+<path d="M0 640 L120 604 L230 628 L360 572 L470 622 L560 606 L700 650 L860 618 L960 584 L1080 628 L1210 566 L1330 616 L1440 590 V900 H0Z" fill="#1f2f3a"/>
+<path d="M0 700 C240 672 470 690 700 694 S1180 668 1440 690 V900 H0Z" fill="#14202a"/>
+<g fill="none" stroke="#0a1118" stroke-width="2.5">
+<path d="M0 566 Q480 640 866 518"/><path d="M0 582 Q480 658 866 534"/>
+<path d="M926 518 Q1170 620 1440 560"/><path d="M926 534 Q1170 636 1440 576"/>
+</g>
+<g fill="#0a1118">
+<path d="M890 484 H902 L905 792 H887Z"/><path d="M850 516 H942 V525 H850Z"/><path d="M858 531 H934 V539 H858Z"/>
+<path d="M864 505 h6 v12 h-6z M922 505 h6 v12 h-6z"/>
+</g>
+<path d="M548 742 V644 L530 644 L610 586 L648 613 V594 H666 V626 L690 644 H732 V742Z" fill="#0b131b"/>
+<path d="M576 662 h26 v30 h-26z M624 662 h26 v30 h-26z" fill="#1a2833"/>
+<path d="M0 752 C260 726 520 742 760 740 S1200 722 1440 742 V900 H0Z" fill="#0c151d"/>
+<path d="M90 776 q-3 -24 -12 -36 M97 776 q0 -28 -2 -44 M104 776 q4 -20 14 -31 M300 768 q-3 -24 -12 -36 M307 768 q0 -28 -2 -44 M314 768 q4 -20 14 -31 M430 772 q-3 -24 -12 -36 M437 772 q0 -28 -2 -44 M444 772 q4 -20 14 -31 M1010 770 q-3 -24 -12 -36 M1017 770 q0 -28 -2 -44 M1024 770 q4 -20 14 -31 M1093 778 q-3 -24 -12 -36 M1100 778 q0 -28 -2 -44 M1107 778 q4 -20 14 -31 M1230 764 q-3 -24 -12 -36 M1237 764 q0 -28 -2 -44 M1244 764 q4 -20 14 -31 M1360 770 q-3 -24 -12 -36 M1367 770 q0 -28 -2 -44 M1374 770 q4 -20 14 -31" fill="none" stroke="#4f4a3c" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M745 790 q-3 -24 -12 -36 M752 790 q0 -28 -2 -44 M759 790 q4 -20 14 -31 M769 780 q-3 -24 -12 -36 M776 780 q0 -28 -2 -44 M783 780 q4 -20 14 -31 M861 784 q-3 -24 -12 -36 M868 784 q0 -28 -2 -44 M875 784 q4 -20 14 -31 M923 782 q-3 -24 -12 -36 M930 782 q0 -28 -2 -44 M937 782 q4 -20 14 -31 M951 776 q-3 -24 -12 -36 M958 776 q0 -28 -2 -44 M965 776 q4 -20 14 -31" fill="none" stroke="#8a7650" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M764 680 L800 786 L880 764Z" fill="#cfe3ee" opacity=".2"/>
+<g class="ember">
+<ellipse cx="834" cy="778" rx="172" ry="58" fill="#ff7a2f" opacity=".10"/>
+<ellipse cx="832" cy="778" rx="122" ry="38" fill="#ff7a2f" opacity=".18"/>
+<path d="M732 654 V742 h-7 V654z M690 644 H732 v3 H694z" fill="#d9692c" opacity=".75"/>
+<path d="M812 728 C796 694 838 676 820 638 C808 612 836 596 830 568 C852 598 838 620 850 644 C866 678 834 696 842 728Z" fill="#9aa5ab" opacity=".16"/>
+<g class="flames f2">
+<g transform="translate(762 786) scale(0.62)"><path d="M-22 2 C-30 -14 -14 -22 -14 -42 C-4 -32 -2 -24 2 -18 C6 -26 12 -32 10 -44 C26 -28 30 -10 20 2 C6 8 -10 8 -22 2Z" fill="#f2692a"/><path d="M-11 3 C-15 -7 -6 -12 -5 -22 C2 -15 2 -11 5 -7 C8 -11 9 -14 9 -19 C17 -9 17 -3 11 3 C4 6 -4 6 -11 3Z" fill="#ffb455"/></g>
+<g transform="translate(884 786) scale(0.82)"><path d="M-22 2 C-30 -14 -14 -22 -14 -42 C-4 -32 -2 -24 2 -18 C6 -26 12 -32 10 -44 C26 -28 30 -10 20 2 C6 8 -10 8 -22 2Z" fill="#f2692a"/><path d="M-11 3 C-15 -7 -6 -12 -5 -22 C2 -15 2 -11 5 -7 C8 -11 9 -14 9 -19 C17 -9 17 -3 11 3 C4 6 -4 6 -11 3Z" fill="#ffb455"/></g>
+<g transform="translate(926 780) scale(0.6)"><path d="M-22 2 C-30 -14 -14 -22 -14 -42 C-4 -32 -2 -24 2 -18 C6 -26 12 -32 10 -44 C26 -28 30 -10 20 2 C6 8 -10 8 -22 2Z" fill="#f2692a"/><path d="M-11 3 C-15 -7 -6 -12 -5 -22 C2 -15 2 -11 5 -7 C8 -11 9 -14 9 -19 C17 -9 17 -3 11 3 C4 6 -4 6 -11 3Z" fill="#ffb455"/></g>
+<g transform="translate(960 778) scale(0.4)"><path d="M-22 2 C-30 -14 -14 -22 -14 -42 C-4 -32 -2 -24 2 -18 C6 -26 12 -32 10 -44 C26 -28 30 -10 20 2 C6 8 -10 8 -22 2Z" fill="#f2692a"/><path d="M-11 3 C-15 -7 -6 -12 -5 -22 C2 -15 2 -11 5 -7 C8 -11 9 -14 9 -19 C17 -9 17 -3 11 3 C4 6 -4 6 -11 3Z" fill="#ffb455"/></g>
+</g>
+<g class="flames">
+<path d="M774 786 C764 764 782 756 780 736 C794 746 796 756 800 762 C800 738 818 728 814 700 C836 718 836 738 840 752 C844 742 850 738 850 726 C866 744 874 766 862 786 C836 796 800 796 774 786Z" fill="#f2692a"/>
+<path d="M788 787 C782 772 794 766 794 754 C804 762 806 770 810 774 C810 756 822 748 820 730 C834 744 832 760 836 770 C840 764 844 760 845 752 C854 766 856 778 850 787 C830 794 808 794 788 787Z" fill="#ffa53f"/>
+<path d="M804 788 C800 776 812 772 814 760 C824 768 822 776 828 780 C832 776 834 774 835 770 C840 778 840 784 837 788 C826 793 814 792 804 788Z" fill="#ffe3a6"/>
+</g>
+<g class="arc">
+<circle cx="867" cy="512" r="34" fill="#bfe4ff" opacity=".12"/><circle cx="867" cy="512" r="16" fill="#dff2ff" opacity=".3"/>
+<path d="M867 512 l-15 -12 l5 -4 l-13 -4 M867 512 l12 -15 l4 5 l6 -11 M867 512 l-16 9 l2 7 l-18 6 M867 512 l7 15 l-7 3 l4 16" fill="none" stroke="#f4fbff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g fill="none" stroke="#ffc46b" stroke-width="3" stroke-linecap="round">
+<path class="spark s1" d="M856 548 l-3 12"/><path class="spark s2" d="M846 588 l-3 13"/><path class="spark s3" d="M863 612 l-1 12"/><path class="spark s1" d="M836 636 l-3 11"/><path class="spark s2" d="M853 662 l-2 12"/><path class="spark s3" d="M834 690 l-3 9"/>
+</g>
+</g>
+<g transform="translate(732 660)">
+<path d="M0 -7 h5 v16 h-5z M4 0 h10 v4 h-10z" fill="#8d9aa3"/>
+<g transform="translate(13 2) rotate(36)"><path d="M0 -8 h27 a3 3 0 0 1 3 3 v10 a3 3 0 0 1 -3 3 h-27 a4 4 0 0 1 -4 -4 v-8 a4 4 0 0 1 4 -4z" fill="#d5dde1"/><path d="M-2 -11 h36 v4 h-36z" fill="#a9b5bc"/><circle cx="29" cy="0" r="5.500" fill="#13202d"/><circle cx="30" cy="0" r="2" fill="#7fc4ee"/></g>
+</g>
+</svg>
+<header><span class="name">Flame Sentinel</span><span class="clock">3:12 a.m.</span></header>
+<main>
+<h1 id="head" tabindex="-1">Everyone’s asleep.<br><span>Almost everyone.</span></h1>
+<form id="join" action="/api/flame-sentinel" method="post">
+<label for="email">Something is taking shape in a Salt Lake City garage. Be the first to know.</label>
+<div class="row">
+<input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+<button id="go" type="submit">Wake me up</button>
+</div>
+<div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="error" id="error" role="alert" hidden></p>
+<p class="small">We’ll only email you about this project. <a href="privacy">Privacy</a></p>
+</form>
+<div class="after" id="after" hidden>
+<p>You’re on the list. One question before you go: has a fire ever come close to your home?</p>
+<div class="row" id="answers">
+<button type="button" value="yes" aria-pressed="false">Yes</button>
+<button type="button" value="too_close" aria-pressed="false">Too close</button>
+<button type="button" value="not_yet" aria-pressed="false">Not yet</button>
+</div>
+<p class="small" id="thanks" role="status"></p>
+</div>
+</main>
+<footer><span>A <a href="https://jupiter-garage.com/">Jupiter Garage</a> contraption</span><span>No spam. We like our sleep too.</span></footer>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var token = null;
+  function send(data) {
+    return fetch('/api/flame-sentinel', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok) throw new Error(b.error || ''); return b; }); });
+  }
+  $('join').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('error').hidden = true;
+    $('go').disabled = true;
+    var from = new URLSearchParams(location.search).get('utm_source') || '';
+    send({ email: $('email').value, website: e.target.website.value, source: from }).then(function (b) {
+      token = b.token;
+      $('join').hidden = true;
+      $('after').hidden = false;
+      $('page').classList.add('out');
+      $('head').innerHTML = 'There.<br><span>Sleep well.</span>';
+      $('head').focus();
+    }).catch(function (err) {
+      $('error').textContent = err.message || 'That didn’t go through. Please try again.';
+      $('error').hidden = false;
+      $('go').disabled = false;
+    });
+  });
+  $('answers').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    send({ token: token, answer: b.value }).then(function () {
+      [].forEach.call($('answers').children, function (x) { x.setAttribute('aria-pressed', x === b); });
+      $('thanks').textContent = 'Thank you. That helps.';
+    }).catch(function () { $('thanks').textContent = 'That didn’t save. Please try again.'; });
+  });
+})();
+</script>
+</body>
+</html>
